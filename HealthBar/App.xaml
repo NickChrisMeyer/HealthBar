@@ -1,0 +1,71 @@
+﻿<Application
+    x:Class="HealthBar.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:HealthBar"
+    StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!--  Health Colors  -->
+        <Color x:Key="HealthLowColor">#FF4444</Color>
+        <Color x:Key="HealthMediumColor">#FFBB00</Color>
+        <Color x:Key="HealthHighColor">#44AA44</Color>
+        <Color x:Key="HealthBackgroundColor">#333333</Color>
+
+        <!--  Health Brushes  -->
+        <SolidColorBrush x:Key="HealthLowBrush" Color="{StaticResource HealthLowColor}" />
+        <SolidColorBrush x:Key="HealthMediumBrush" Color="{StaticResource HealthMediumColor}" />
+        <SolidColorBrush x:Key="HealthHighBrush" Color="{StaticResource HealthHighColor}" />
+        <SolidColorBrush x:Key="HealthBackgroundBrush" Color="{StaticResource HealthBackgroundColor}" />
+
+        <!--  Fade Animation for Health Change  -->
+        <Storyboard x:Key="FadeHealthBar">
+            <DoubleAnimation
+                Storyboard.TargetProperty="Opacity"
+                From="0.5"
+                To="1"
+                Duration="0:0:0.5" />
+        </Storyboard>
+
+        <!--  Pulse Animation for Low Health  -->
+        <Storyboard
+            x:Key="PulseHealthBar"
+            AutoReverse="True"
+            RepeatBehavior="Forever">
+            <DoubleAnimation
+                Storyboard.TargetProperty="Opacity"
+                From="0.6"
+                To="1"
+                Duration="0:0:0.6" />
+        </Storyboard>
+
+        <!--  Health Bar Style  -->
+        <Style x:Key="HealthBarBackgroundStyle" TargetType="Rectangle">
+            <Setter Property="Fill" Value="{StaticResource HealthBackgroundBrush}" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="RadiusX" Value="5" />
+            <Setter Property="RadiusY" Value="5" />
+        </Style>
+
+        <Style x:Key="HealthBarFillStyle" TargetType="Rectangle">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="RadiusX" Value="5" />
+            <Setter Property="RadiusY" Value="5" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+
+        <!--  Button Styles  -->
+        <Style x:Key="HealthButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="#2C3E50" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#34495E" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Application.Resources>
+</Application>

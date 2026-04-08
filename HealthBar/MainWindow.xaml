@@ -1,0 +1,109 @@
+﻿<Window
+    x:Class="HealthBar.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:HealthBar"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Game Dashboard - Health Bar Demo"
+    Width="800"
+    Height="450"
+    Background="#1A1A1A"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel
+            Width="500"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <!--  Title  -->
+            <TextBlock
+                Margin="0,0,0,20"
+                HorizontalAlignment="Center"
+                FontSize="24"
+                FontWeight="Bold"
+                Foreground="White"
+                Text="Player Health" />
+
+            <!--  Health Value Display  -->
+            <TextBlock
+                Name="HealthValueDisplay"
+                Margin="0,0,0,15"
+                HorizontalAlignment="Center"
+                FontSize="16"
+                Foreground="#AAAAAA"
+                Text="Health: 100/100" />
+
+            <!--  Health Bar Container  -->
+            <Grid
+                Height="50"
+                Margin="0,0,0,20"
+                Background="Transparent">
+                <!--  Background Bar  -->
+                <Rectangle Style="{StaticResource HealthBarBackgroundStyle}" />
+
+                <!--  Animated Health Fill Bar  -->
+                <Rectangle
+                    Name="HealthBar"
+                    Width="500"
+                    HorizontalAlignment="Left"
+                    Fill="{StaticResource HealthHighBrush}"
+                    Style="{StaticResource HealthBarFillStyle}" />
+
+                <!--  Health Text Overlay  -->
+                <TextBlock
+                    Name="HealthTextOverlay"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="100%" />
+            </Grid>
+
+            <!--  Control Buttons  -->
+            <StackPanel
+                Margin="0,0,0,15"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    MinWidth="140"
+                    Margin="0,0,10,0"
+                    Padding="12,8"
+                    Click="OnTakeDamage"
+                    Content="Take Damage (10)"
+                    Style="{StaticResource HealthButtonStyle}" />
+                <Button
+                    MinWidth="140"
+                    Margin="0,0,10,0"
+                    Padding="12,8"
+                    Click="OnHeal"
+                    Content="Heal (20)"
+                    Style="{StaticResource HealthButtonStyle}" />
+                <Button
+                    MinWidth="140"
+                    Padding="12,8"
+                    Click="OnCriticalDamage"
+                    Content="Critical Damage (50)"
+                    Style="{StaticResource HealthButtonStyle}" />
+            </StackPanel>
+
+            <!--  Reset Button  -->
+            <Button
+                MinWidth="120"
+                Margin="0,0,0,15"
+                Padding="12,8"
+                HorizontalAlignment="Center"
+                Click="OnReset"
+                Content="Reset Health"
+                Style="{StaticResource HealthButtonStyle}" />
+
+            <!--  Status Text  -->
+            <TextBlock
+                Name="StatusText"
+                HorizontalAlignment="Center"
+                FontSize="12"
+                Foreground="#888888"
+                Text="Ready" />
+        </StackPanel>
+    </Grid>
+</Window>
